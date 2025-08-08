@@ -2,6 +2,26 @@ local wezterm = require("wezterm")
 
 local config = wezterm.config_builder()
 
+config.max_fps = 120
+
+config.window_padding = {
+	left = 5,
+	right = 0,
+	top = 5,
+	bottom = 0,
+}
+config.background = {
+	{
+		source = {
+			File = "C:\\Users\\Can\\stars-galaxy.jpg",
+		},
+		attachment = { Parallax = 0.1 },
+	},
+}
+
+config.window_background_opacity = 0.1
+config.win32_system_backdrop = "Acrylic"
+
 config.colors = require("cyberdream")
 
 config.automatically_reload_config = true
@@ -10,7 +30,7 @@ config.window_close_confirmation = "NeverPrompt"
 config.window_decorations = "RESIZE"
 
 config.font = wezterm.font("JetBrainsMono Nerd Font", { weight = "Medium", stretch = "Normal", style = "Normal" })
-config.font_size = 13
+config.font_size = 14
 
 config.default_prog = { "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" }
 
@@ -32,9 +52,12 @@ config.keys = {
 	{ key = "4", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x34" }) },
 	{ key = "5", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x35" }) },
 	{ key = "6", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x36" }) },
-	{ key = "7", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x37" }) },
-	{ key = "8", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x38" }) },
-	{ key = "9", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x39" }) },
+	-- { key = "7", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x37" }) }, -- CTRL + 7 opens up snack.terminal
+	-- { key = "8", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x38" }) },
+	-- { key = "9", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x39" }) },
+
+	-- Fix for SHIFT + ENTER not being recognized in nvim
+	{ key = "Enter", mods = "SHIFT", action = wezterm.action.SendString("\x1b[13;2u") },
 }
 
 return config
