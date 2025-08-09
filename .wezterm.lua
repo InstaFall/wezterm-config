@@ -7,7 +7,7 @@ config.max_fps = 120
 config.window_padding = {
 	left = 5,
 	right = 0,
-	top = 5,
+	top = 0,
 	bottom = 0,
 }
 config.background = {
@@ -19,6 +19,7 @@ config.background = {
 	},
 }
 
+config.hide_tab_bar_if_only_one_tab = true
 config.window_background_opacity = 0.1
 config.win32_system_backdrop = "Acrylic"
 
