@@ -54,8 +54,8 @@ config.keys = {
 	{ key = "5", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x35" }) },
 	{ key = "6", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x36" }) },
 	-- { key = "7", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x37" }) }, -- CTRL + 7 opens up snack.terminal
-	-- { key = "8", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x38" }) },
-	-- { key = "9", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x39" }) },
+	{ key = "8", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x38" }) },
+	{ key = "9", mods = "CTRL", action = wezterm.action({ SendString = "\x14\x39" }) },
 
 	-- Fix for SHIFT + ENTER not being recognized in nvim
 	{ key = "Enter", mods = "SHIFT", action = wezterm.action.SendString("\x1b[13;2u") },
