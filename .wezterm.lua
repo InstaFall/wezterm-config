@@ -2,6 +2,12 @@ local wezterm = require("wezterm")
 
 local config = wezterm.config_builder()
 
+config.leader = {
+	key = "i",
+	mods = "CTRL",
+	timeout_milliseconds = 1000,
+}
+
 config.max_fps = 120
 
 config.window_padding = {
@@ -10,6 +16,7 @@ config.window_padding = {
 	top = 0,
 	bottom = 0,
 }
+
 config.background = {
 	{
 		source = {
@@ -28,7 +35,15 @@ config.colors = require("cyberdream")
 config.automatically_reload_config = true
 config.enable_tab_bar = true
 config.window_close_confirmation = "NeverPrompt"
-config.window_decorations = "RESIZE"
+config.window_decorations = "TITLE | RESIZE"
+config.inactive_pane_hsb = {
+	saturation = 0.8,
+	brightness = 0.6,
+}
+
+config.pane_focus_follows_mouse = false
+config.colors = config.colors or {}
+config.colors.split = "#444444"
 
 config.font = wezterm.font("JetBrainsMono Nerd Font", { weight = "Medium", stretch = "Normal", style = "Normal" })
 config.font_size = 14
@@ -59,6 +74,57 @@ config.keys = {
 
 	-- Fix for SHIFT + ENTER not being recognized in nvim
 	{ key = "Enter", mods = "SHIFT", action = wezterm.action.SendString("\x1b[13;2u") },
+
+	-- ===== LEADER KEY BINDINGS =====
+	{ key = "c", mods = "LEADER", action = wezterm.action.SpawnTab("CurrentPaneDomain") },
+	{ key = "x", mods = "LEADER", action = wezterm.action.CloseCurrentPane({ confirm = false }) },
+
+	{ key = "v", mods = "LEADER", action = wezterm.action.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
+	{ key = "s", mods = "LEADER", action = wezterm.action.SplitVertical({ domain = "CurrentPaneDomain" }) },
+
+	{ key = "h", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Left") },
+	{ key = "j", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Down") },
+	{ key = "k", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Up") },
+	{ key = "l", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Right") },
+
+	{
+		key = "h",
+		mods = "LEADER|SHIFT",
+		action = wezterm.action.AdjustPaneSize({ "Left", 5 }),
+	},
+	{
+		key = "l",
+		mods = "LEADER|SHIFT",
+		action = wezterm.action.AdjustPaneSize({ "Right", 5 }),
+	},
+	{
+		key = "k",
+		mods = "LEADER|SHIFT",
+		action = wezterm.action.AdjustPaneSize({ "Up", 5 }),
+	},
+	{
+		key = "j",
+		mods = "LEADER|SHIFT",
+		action = wezterm.action.AdjustPaneSize({ "Down", 5 }),
+	},
+	{
+		key = "r",
+		mods = "LEADER",
+		action = wezterm.action.ActivateKeyTable({
+			name = "resize_pane",
+			one_shot = false,
+		}),
+	},
+}
+
+config.key_tables = {
+	resize_pane = {
+		{ key = "h", action = wezterm.action.AdjustPaneSize({ "Left", 2 }) },
+		{ key = "j", action = wezterm.action.AdjustPaneSize({ "Down", 2 }) },
+		{ key = "k", action = wezterm.action.AdjustPaneSize({ "Up", 2 }) },
+		{ key = "l", action = wezterm.action.AdjustPaneSize({ "Right", 2 }) },
+		{ key = "Escape", action = "PopKeyTable" },
+	},
 }
 
 return config
